@@ -1,0 +1,90 @@
+// а) Пузырьковая сортировка
+int sort_bubble(int* ptrarr, int n) {
+    int swaps = 0; // Счетчик обменов
+    for (int i = 0; i < n - 1; i++) {
+        int swapped = 0;
+        for (int j = 0; j < n - i - 1; j++) {
+            if (ptrarr[j] > ptrarr[j + 1]) {
+                int temp = ptrarr[j];
+                ptrarr[j] = ptrarr[j + 1];
+                ptrarr[j + 1] = temp;
+                swapped = 1;
+                swaps++;
+            }
+        }
+        if (swapped == 0) break;
+    }
+    return swaps;
+}
+
+// б) Шейкерная сортировка
+int sort_kokteil(int* ptrarr, int n) {
+    int left = 0;
+    int right = n - 1;
+    int swapped = 1;
+    int swaps = 0;
+
+    while (left < right && swapped) {
+        swapped = 0;
+        for (int i = left; i < right; i++) {
+            if (ptrarr[i] > ptrarr[i + 1]) {
+                int temp = ptrarr[i];
+                ptrarr[i] = ptrarr[i + 1];
+                ptrarr[i + 1] = temp;
+                swapped = 1;
+                swaps++;
+            }
+        }
+        right--;
+        if (!swapped) break;
+
+        swapped = 0;
+        for (int i = right; i > left; i--) {
+            if (ptrarr[i - 1] > ptrarr[i]) {
+                int temp = ptrarr[i - 1];
+                ptrarr[i - 1] = ptrarr[i];
+                ptrarr[i] = temp;
+                swapped = 1;
+                swaps++;
+            }
+        }
+        left++;
+    }
+    return swaps;
+}
+
+// в) Сортировка простым выбором
+int sort_select(int* ptrarr, int n) {
+    int swaps = 0;
+    for (int i = 0; i < n - 1; i++) {
+        int min_idx = i;
+        for (int j = i + 1; j < n; j++) {
+            if (ptrarr[j] < ptrarr[min_idx]) {
+                min_idx = j;
+            }
+        }
+        if (min_idx != i) {
+            int temp = ptrarr[i];
+            ptrarr[i] = ptrarr[min_idx];
+            ptrarr[min_idx] = temp;
+            swaps++;
+        }
+    }
+    return swaps;
+}
+
+// г) Сортировка вставками (считаем количество сдвигов)
+int sort_insert(int* ptrarr, int n) {
+    int shifts = 0;
+    for (int i = 1; i < n; i++) {
+        int key = ptrarr[i];
+        int j = i - 1;
+        while (j >= 0 && ptrarr[j] > key) {
+            ptrarr[j + 1] = ptrarr[j];
+            j--;
+            shifts++;
+        }
+        ptrarr[j + 1] = key;
+    }
+    return shifts;
+}
