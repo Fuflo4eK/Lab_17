@@ -1,0 +1,104 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+
+int* full_array(int* ptrarr, int n) {
+    for (int i = 0; i < n; i++) ptrarr[i] = rand() % 1000;
+    return ptrarr;
+}
+
+int put_array(int* ptrarr, int n) {
+    for (int i = 0; i < n; i++) printf("%d ", ptrarr[i]);
+    printf("\n");
+    return n;
+}
+
+int* sort_bubble(int* ptrarr, int n) {
+    for (int i = 0; i < n - 1; i++)
+        for (int j = 0; j < n - i - 1; j++)
+            if (ptrarr[j] > ptrarr[j + 1]) {
+                int tmp = ptrarr[j];
+                ptrarr[j] = ptrarr[j + 1];
+                ptrarr[j + 1] = tmp;
+            }
+    return ptrarr;
+}
+
+int* sort_kokteil(int* ptrarr, int n) {
+    int left = 0, right = n - 1;
+    while (left < right) {
+        for (int i = left; i < right; i++)
+            if (ptrarr[i] > ptrarr[i + 1]) {
+                int tmp = ptrarr[i]; ptrarr[i] = ptrarr[i + 1]; ptrarr[i + 1] = tmp;
+            }
+        right--;
+        for (int i = right; i > left; i--)
+            if (ptrarr[i - 1] > ptrarr[i]) {
+                int tmp = ptrarr[i - 1]; ptrarr[i - 1] = ptrarr[i]; ptrarr[i] = tmp;
+            }
+        left++;
+    }
+    return ptrarr;
+}
+
+int* sort_select(int* ptrarr, int n) {
+    for (int i = 0; i < n - 1; i++) {
+        int min = i;
+        for (int j = i + 1; j < n; j++)
+            if (ptrarr[j] < ptrarr[min]) min = j;
+        int tmp = ptrarr[i]; ptrarr[i] = ptrarr[min]; ptrarr[min] = tmp;
+    }
+    return ptrarr;
+}
+
+int* sort_insert(int* ptrarr, int n) {
+    for (int i = 1; i < n; i++) {
+        int key = ptrarr[i], j = i - 1;
+        while (j >= 0 && ptrarr[j] > key) {
+            ptrarr[j + 1] = ptrarr[j];
+            j--;
+        }
+        ptrarr[j + 1] = key;
+    }
+    return ptrarr;
+}
+
+int main() {
+    srand(time(NULL));
+    int size;
+    printf("Введите размер массива: ");
+    scanf("%d", &size);
+
+    int* ptrarr = (int*)malloc(size * sizeof(int));
+    clock_t t;
+    double elapsed;
+
+    full_array(ptrarr, size);
+    t = clock();
+    sort_bubble(ptrarr, size);
+    elapsed = (clock() - t) * 1. / CLOCKS_PER_SEC;
+    printf("Bubble: %.6f сек.\n", elapsed);
+
+    full_array(ptrarr, size);
+    t = clock();
+    sort_kokteil(ptrarr, size);
+    elapsed = (clock() - t) * 1. / CLOCKS_PER_SEC;
+    printf("Kokteil: %.6f сек.\n", elapsed);
+
+    full_array(ptrarr, size);
+    t = clock();
+    sort_select(ptrarr, size);
+    elapsed = (clock() - t) * 1. / CLOCKS_PER_SEC;
+    printf("Select: %.6f сек.\n", elapsed);
+
+    full_array(ptrarr, size);
+    t = clock();
+    sort_insert(ptrarr, size);
+    elapsed = (clock() - t) * 1. / CLOCKS_PER_SEC;
+    printf("Insert: %.6f сек.\n", elapsed);
+
+    if (size <= 20) put_array(ptrarr, size); 
+
+    free(ptrarr);
+    return 0;
+}
